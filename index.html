@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مِنَصَّةُ / حُمَاةِ الْوَطَنِ — أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ</title>
+
+<!-- Arabic RTL Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Three.js (r128) & OrbitControls -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+greenDark: '#0b3b24',
+greenSaudi: '#0f5132',
+greenMid: '#146c43',
+goldWarm: '#c8a258',
+goldSoft: '#f3dfad',
+ivory: '#f8f7f2',
+ink: '#10261c'
+},
+fontFamily: {
+cairo: ['Cairo', 'sans-serif'],
+amiri: ['Amiri', 'serif']
+}
+}
+}
+};
+</script>
+
+<style>
+:root {
+--green-dark: #0b3b24;
+--green-saudi: #0f5132;
+--green-mid: #146c43;
+--gold-warm: #c8a258;
+--gold-soft: #f3dfad;
+--ivory: #f8f7f2;
+--ink: #10261c;
+}
+
+html {
+scroll-behavior: smooth;
+font-family: 'Cairo', system-ui, sans-serif;
+background-color: var(--green-dark);
+color: var(--ink);
+}
+
+body {
+overflow-x: hidden;
+background:
+radial-gradient(circle at 15% 12%, rgba(20, 108, 67, 0.52), transparent 44%),
+radial-gradient(circle at 85% 18%, rgba(200, 162, 88, 0.2), transparent 42%),
+linear-gradient(180deg, #0b3b24 0%, #146c43 32%, #e9f2ec 68%, #f8f7f2 100%);
+color: var(--ink);
+}
+
+.patriotic-banner {
+background:
+radial-gradient(circle at 50% 35%, rgba(20, 108, 67, 0.72), transparent 64%),
+linear-gradient(135deg, #0b3b24 0%, #0f5132 55%, #146c43 100%);
+}
+
+.surface-card {
+background-color: #ffffff;
+border: 1px solid rgba(200, 162, 88, 0.55);
+box-shadow: 0 12px 28px rgba(11, 59, 36, 0.08);
+}
+
+.surface-ivory {
+background-color: #f8f7f2;
+border: 1px solid rgba(200, 162, 88, 0.6);
+box-shadow: 0 10px 24px rgba(11, 59, 36, 0.08);
+}
+
+.btn-green {
+background: linear-gradient(135deg, #0b3b24 0%, #0f5132 55%, #146c43 100%);
+color: #f8f7f2;
+}
+
+.btn-green:hover {
+filter: brightness(1.08);
+}
+
+/* Print-safe tribute card with explicit colors so printing never turns dark */
+#printable-tribute-card {
+background-color: #f8f7f2;
+color: #10261c;
+border: 3px solid #c8a258;
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+
+#printable-tribute-card * {
+-webkit-print-color-adjust: exact;
+print-color-adjust: exact;
+}
+
+@media print {
+* {
+box-shadow: none !important;
+text-shadow: none !important;
+}
+
+body {
+background: #ffffff !important;
+color: #10261c !important;
+}
+
+header,
+footer,
+#stage-section,
+#pillars-section,
+#wall-section,
+#studio-controls-col,
+.no-print {
+display: none !important;
+}
+
+main,
+#card-section {
+max-width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+
+#printable-tribute-card {
+background-color: #f8f7f2 !important;
+color: #10261c !important;
+border: 3px solid #0f5132 !important;
+border-radius: 18px !important;
+padding: 38px !important;
+}
+}
+</style>
+</head>
+<body class="min-h-screen selection:bg-greenSaudi/20 selection:text-greenSaudi">
+
+<!-- Header & Supervision Credits -->
+<header class="sticky top-0 z-30 surface-ivory border-b-2 border-goldWarm/70">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-2.5">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<a href="#stage-section" class="space-y-0.5">
+<div class="text-xs sm:text-sm font-extrabold text-greenSaudi">
+أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ
+</div>
+<div class="text-xl sm:text-2xl font-black text-ink leading-tight">
+مِنَصَّةُ / حُمَاةِ الْوَطَنِ
+</div>
+</a>
+
+<nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+<a href="#stage-section" class="px-3.5 py-2 rounded-xl bg-white border border-goldWarm/55 text-ink hover:border-greenSaudi hover:text-greenSaudi transition">
+المشهد ثلاثي الأبعاد
+</a>
+<a href="#pillars-section" class="px-3.5 py-2 rounded-xl bg-white border border-goldWarm/55 text-ink hover:border-greenSaudi hover:text-greenSaudi transition">
+الركائز
+</a>
+<a href="#card-section" class="px-3.5 py-2 rounded-xl bg-white border border-goldWarm/55 text-ink hover:border-greenSaudi hover:text-greenSaudi transition">
+استوديو الوفاء
+</a>
+<a href="#wall-section" class="px-3.5 py-2 rounded-xl btn-green border border-goldSoft transition">
+جدار الوفاء
+</a>
+</nav>
+</div>
+
+<div class="pt-2 border-t border-goldWarm/35 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs sm:text-sm">
+<div class="text-ink">
+<span class="font-extrabold text-greenSaudi">إعداد وكيلة الشؤون التعليمية والمدرسية:</span>
+<span class="font-bold">فاطمة القحطاني</span>
+</div>
+<div class="text-ink">
+<span class="font-extrabold text-greenSaudi">إشراف مديرة المدرسة:</span>
+<span class="font-bold">حصة المطيري</span>
+</div>
+</div>
+</div>
+</header>
+
+<main>
+<!-- Hero + Interactive 3D Patriotic Stage -->
+<section id="stage-section" class="patriotic-banner text-ivory border-b-4 border-goldWarm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+<!-- Typography-First Intro & Camera Focus Presets -->
+<div class="lg:col-span-5 space-y-5 text-center lg:text-right">
+<div class="inline-block px-4 py-1.5 rounded-full bg-white/12 border border-goldSoft/65 text-goldSoft text-xs sm:text-sm font-extrabold">
+أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ
+</div>
+
+<h1 class="text-4xl sm:text-5xl font-black leading-tight text-white">
+مِنَصَّةُ / حُمَاةِ الْوَطَنِ
+</h1>
+
+<p class="font-amiri text-2xl sm:text-3xl text-goldSoft leading-snug">
+نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ
+</p>
+
+<p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed">
+مَسَاحَةٌ وَطَنِيَّةٌ تَفَاعُلِيَّةٌ تَتَوَسَّطُهَا قَلْبٌ ذَهَبِيٌّ زُمُرُّدِيٌّ يَنْبِضُ بِالِاعْتِزَازِ، وَتُحِيطُ بِهِ أَعْلَامٌ سَعُودِيَّةٌ مُتَحَرِّكَةٌ تَتَفَاعَلُ عَدَدِيًّا مَعَ رَسَائِلِ جِدَارِ الْوَفَاءِ.
+</p>
+
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+<a
+href="#card-section"
+class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-goldWarm text-greenDark border border-goldSoft hover:brightness-105 transition"
+>
+ابدأ إبداعك
+</a>
+<button
+id="pulse-trigger-btn"
+type="button"
+class="px-5 py-3 rounded-2xl font-extrabold text-sm bg-white/15 border border-goldSoft/70 text-white hover:bg-white/25 transition flex items-center gap-2"
+>
+<span>نبضة وفاء</span>
+<strong id="pulse-counter" class="px-2.5 py-0.5 rounded-lg bg-goldSoft text-greenDark text-xs">1,447</strong>
+</button>
+</div>
+
+<!-- Camera Presets -->
+<div class="pt-2 space-y-2.5">
+<div class="text-xs font-extrabold text-goldSoft">زوايا التركيز للكاميرا ثلاثية الأبعاد</div>
+<div class="grid grid-cols-3 gap-2" id="camera-presets">
+<button
+type="button"
+data-preset="overview"
+class="preset-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-goldWarm text-greenDark border border-goldSoft transition"
+>
+نظرة عامة
+</button>
+<button
+type="button"
+data-preset="heart"
+class="preset-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/12 text-white border border-white/25 hover:border-goldSoft transition"
+>
+القلب النابض
+</button>
+<button
+type="button"
+data-preset="flags"
+class="preset-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/12 text-white border border-white/25 hover:border-goldSoft transition"
+>
+الأعلام السعودية
+</button>
+</div>
+<div id="preset-note" class="p-3.5 rounded-2xl bg-black/25 border border-goldSoft/40 text-xs sm:text-sm text-emerald-50">
+<strong class="text-goldSoft">نظرة عامة:</strong> إطلالة شاملة على القلب النابض والأعلام السعودية المتحركة في ساحة الوطن الخضراء.
+</div>
+</div>
+</div>
+
+<!-- 3D Viewport -->
+<div class="lg:col-span-7">
+<div class="relative w-full h-[400px] sm:h-[490px] lg:h-[540px] rounded-3xl border-2 border-goldSoft/80 overflow-hidden bg-gradient-to-b from-[#146c43] via-[#0f5132] to-[#0b3b24] shadow-2xl">
+<canvas id="homeland-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+<!-- Safe WebGL Fallback -->
+<div id="webgl-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-greenDark/95 text-ivory">
+<div class="px-4 py-1 rounded-full border border-goldSoft/60 text-goldSoft text-xs font-extrabold mb-3">
+أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ
+</div>
+<h2 class="text-2xl font-black text-goldSoft mb-2">مِنَصَّةُ / حُمَاةِ الْوَطَنِ</h2>
+<p class="text-sm text-emerald-50 max-w-sm">
+تعذر تشغيل WebGL على هذا الجهاز، ويمكنك متابعة الركائز وجدار الوفاء وبطاقة الوفاء مباشرة.
+</p>
+</div>
+
+<!-- HUD Overlay -->
+<div class="pointer-events-none absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+<span class="px-3 py-1 rounded-full bg-greenDark/90 border border-goldSoft/65 text-goldSoft font-extrabold">
+اسحب للتدوير • قرّب للتكبير
+</span>
+<button
+id="reset-camera-btn"
+type="button"
+class="pointer-events-auto px-3 py-1 rounded-full bg-goldWarm text-greenDark border border-goldSoft font-extrabold hover:brightness-105 transition"
+>
+إعادة ضبط
+</button>
+</div>
+
+<div class="pointer-events-none absolute bottom-3.5 inset-x-3.5 text-center">
+<span class="inline-block px-4 py-1.5 rounded-full bg-greenDark/90 border border-goldSoft/65 text-xs font-bold text-ivory">
+الأعلام السعودية المتحركة: <strong id="flag-count-badge" class="text-goldSoft">6</strong>
+</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Pillars -->
+<section id="pillars-section" aria-labelledby="pillars-heading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-7">
+<div class="text-center max-w-2xl mx-auto space-y-2">
+<span class="text-xs sm:text-sm font-extrabold text-greenSaudi">
+مِنَصَّةُ / حُمَاةِ الْوَطَنِ
+</span>
+<h2 id="pillars-heading" class="text-3xl sm:text-4xl font-black text-ink">
+رَكَائِزُ الْوَفَاءِ
+</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<article class="surface-card rounded-3xl p-7 space-y-3 border-t-4 border-t-greenSaudi">
+<div class="text-xs font-extrabold text-goldWarm">٠١</div>
+<h3 class="text-xl font-black text-greenSaudi">وَفَاءٌ وَتَقْدِيرٌ</h3>
+<p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+إبراز تضحيات جنودنا البواسل في الذود عن ثغور الوطن وتوثيق رسائل الامتنان والدعاء لهم.
+</p>
+</article>
+
+<article class="surface-card rounded-3xl p-7 space-y-3 border-t-4 border-t-goldWarm">
+<div class="text-xs font-extrabold text-goldWarm">٠٢</div>
+<h3 class="text-xl font-black text-greenSaudi">وَعْيٌ وَانْتِمَاءٌ</h3>
+<p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+ترسيخ قيم الاعتزاز بالوطن والولاء لقيادته في نفوس طالبات متوسطة عاتكة بنت الوليد.
+</p>
+</article>
+
+<article class="surface-card rounded-3xl p-7 space-y-3 border-t-4 border-t-greenMid">
+<div class="text-xs font-extrabold text-goldWarm">٠٣</div>
+<h3 class="text-xl font-black text-greenSaudi">شَرَاكَةٌ مُجْتَمَعِيَّةٌ</h3>
+<p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+إشراك الطالبات والمنسوبات وأولياء الأمور في جدار وفاء حيّ وبطاقات إهداء جاهزة للطباعة.
+</p>
+</article>
+</div>
+</section>
+
+<!-- Creative Studio Tabs + Live Print-Safe Tribute Card -->
+<section id="card-section" aria-labelledby="studio-heading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="text-xs sm:text-sm font-extrabold text-greenSaudi">مِنَصَّةُ / حُمَاةِ الْوَطَنِ</span>
+<h2 id="studio-heading" class="text-3xl sm:text-4xl font-black text-ink">
+استوديو <span class="text-greenSaudi">الوفاء</span>
+</h2>
+</div>
+
+<!-- Three Focused Creative Studio Tabs -->
+<div role="tablist" aria-label="أدوات الاستوديو الإبداعي" class="flex flex-wrap gap-2 no-print">
+<button
+type="button"
+role="tab"
+id="tab-write"
+data-studio-tab="write"
+aria-selected="true"
+class="studio-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-green border border-goldSoft transition"
+>
+قريحتي تكتب
+</button>
+<button
+type="button"
+role="tab"
+id="tab-chant"
+data-studio-tab="chant"
+aria-selected="false"
+class="studio-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-card text-ink hover:text-greenSaudi transition"
+>
+سجلي أنشودتي
+</button>
+<button
+type="button"
+role="tab"
+id="tab-canvas"
+data-studio-tab="canvas"
+aria-selected="false"
+class="studio-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-card text-ink hover:text-greenSaudi transition"
+>
+بريشة مرسمي
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+<!-- Studio Workspace Column -->
+<div id="studio-controls-col" class="lg:col-span-6 surface-card rounded-2xl p-6 space-y-4 no-print">
+
+<!-- Shared Contributor Identity -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-3 border-b border-goldWarm/30">
+<div>
+<label for="studio-author" class="block text-xs font-extrabold text-ink mb-1">الاسم</label>
+<input
+id="studio-author"
+type="text"
+maxlength="50"
+placeholder="مثال: سارة الغامدي"
+class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi"
+/>
+</div>
+<div>
+<label for="studio-role" class="block text-xs font-extrabold text-ink mb-1">الصفة</label>
+<select
+id="studio-role"
+class="w-full px-3.5 py-2 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi"
+>
+<option value="طالبة">طالبة</option>
+<option value="منسوبة">منسوبة</option>
+<option value="ولي أمر">ولي أمر</option>
+</select>
+</div>
+</div>
+
+<!-- Panel 1: قريحتي تكتب -->
+<div id="panel-write" role="tabpanel" aria-labelledby="tab-write" class="studio-panel space-y-4">
+<div>
+<label for="card-recipient" class="block text-xs font-extrabold text-ink mb-1.5">المُهدى إليهم</label>
+<input
+id="card-recipient"
+type="text"
+maxlength="60"
+value="جُنُودُنَا الْبَوَاسِلُ — حُمَاةُ الْوَطَنِ"
+class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi"
+/>
+</div>
+
+<div>
+<label for="card-quote" class="block text-xs font-extrabold text-ink mb-1.5">نص الوفاء أو القصيدة أو الخاطرة</label>
+<textarea
+id="card-quote"
+rows="4"
+maxlength="240"
+class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi resize-none"
+>نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ؛ دُمْتُمْ دِرْعًا حَصِينًا لِثَرَى هَذَا الْوَطَنِ الْغَالِي.</textarea>
+</div>
+
+<div>
+<label for="card-sender" class="block text-xs font-extrabold text-ink mb-1.5">توقيع البطاقة</label>
+<input
+id="card-sender"
+type="text"
+maxlength="60"
+value="أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ"
+class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi"
+/>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<button
+id="publish-writing-btn"
+type="button"
+class="py-3 rounded-xl font-extrabold text-sm btn-green border border-goldSoft transition"
+>
+نشر في جدار الوفاء
+</button>
+<button
+id="print-card-btn"
+type="button"
+class="py-3 rounded-xl font-extrabold text-sm bg-goldWarm text-greenDark border border-goldSoft hover:brightness-105 transition"
+>
+طباعة البطاقة
+</button>
+</div>
+</div>
+
+<!-- Panel 2: سجلي أنشودتي -->
+<div id="panel-chant" role="tabpanel" aria-labelledby="tab-chant" class="studio-panel hidden space-y-4">
+<div>
+<label for="chant-title" class="block text-xs font-extrabold text-ink mb-1.5">عنوان الأنشودة أو الكلمة الصوتية</label>
+<input
+id="chant-title"
+type="text"
+maxlength="80"
+placeholder="مثال: نشيد درع الحدود"
+class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-goldWarm/55 text-sm text-ink focus:outline-none focus:border-greenSaudi"
+/>
+</div>
+
+<div class="flex flex-wrap items-center gap-2.5">
+<button
+id="record-chant-btn"
+type="button"
+class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-green border border-goldSoft transition"
+>
+بدء التسجيل
+</button>
+<button
+id="stop-chant-btn"
+type="button"
+disabled
+class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-ivory border border-goldWarm/55 text-ink disabled:opacity-50 transition"
+>
+إيقاف التسجيل
+</button>
+<a
+id="download-chant-link"
+download="anshooda-homat-al-watan.webm"
+class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-goldWarm text-greenDark border border-goldSoft"
+>
+تنزيل التسجيل
+</a>
+</div>
+
+<div id="chant-status" role="status" class="text-xs font-bold px-3.5 py-2.5 rounded-xl bg-ivory border border-goldWarm/45 text-greenSaudi">
+جاهز لتسجيل أنشودتك الصوتية عبر الميكروفون.
+</div>
+
+<audio id="chant-player" controls class="hidden w-full rounded-xl"></audio>
+
+<button
+id="attach-chant-btn"
+type="button"
+class="w-full py-3 rounded-xl font-extrabold text-sm btn-green border border-goldSoft transition"
+>
+إرفاق مشاركة الأنشودة إلى جدار الوفاء
+</button>
+</div>
+
+<!-- Panel 3: بريشة مرسمي -->
+<div id="panel-canvas" role="tabpanel" aria-labelledby="tab-canvas" class="studio-panel hidden space-y-3.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-1.5" aria-label="ألوان الريشة">
+<button type="button" data-color="#0f5132" title="أخضر سعودي" class="swatch-btn w-7 h-7 rounded-full border-2 border-ink ring-2 ring-goldWarm" style="background:#0f5132;"></button>
+<button type="button" data-color="#c8a258" title="ذهبي" class="swatch-btn w-7 h-7 rounded-full border-2 border-white" style="background:#c8a258;"></button>
+<button type="button" data-color="#f8f7f2" title="عاجي" class="swatch-btn w-7 h-7 rounded-full border-2 border-goldWarm" style="background:#f8f7f2;"></button>
+<button type="button" data-color="#10261c" title="داكن" class="swatch-btn w-7 h-7 rounded-full border-2 border-white" style="background:#10261c;"></button>
+</div>
+
+<div class="flex items-center gap-2 text-xs font-bold text-ink">
+<label for="brush-size">السمك</label>
+<input id="brush-size" type="range" min="2" max="24" value="6" class="w-24 accent-greenSaudi" />
+<button type="button" id="eraser-btn" class="px-3 py-1.5 rounded-lg bg-ivory border border-goldWarm/55 hover:border-greenSaudi">
+ممحاة
+</button>
+<button type="button" id="clear-art-btn" class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-300 text-red-800">
+مسح
+</button>
+</div>
+</div>
+
+<div class="rounded-2xl overflow-hidden border-2 border-goldWarm/65 bg-ivory">
+<canvas id="art-canvas" class="w-full h-60 block touch-none cursor-crosshair"></canvas>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button
+id="attach-art-card-btn"
+type="button"
+class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-goldWarm text-greenDark border border-goldSoft hover:brightness-105 transition"
+>
+إرفاق للبطاقة
+</button>
+<button
+id="attach-art-wall-btn"
+type="button"
+class="py-2.5 px-3 rounded-xl text-xs font-extrabold btn-green border border-goldSoft transition"
+>
+نشر في الجدار
+</button>
+<button
+id="export-art-btn"
+type="button"
+class="py-2.5 px-3 rounded-xl text-xs font-bold bg-ivory border border-goldWarm/60 text-greenSaudi hover:bg-greenSaudi/10 transition"
+>
+تصدير PNG
+</button>
+</div>
+</div>
+
+<div id="studio-feedback" role="status" class="hidden text-xs font-bold px-3.5 py-2.5 rounded-xl bg-greenSaudi/10 border border-greenSaudi/30 text-greenSaudi"></div>
+</div>
+
+<!-- Live Print-Safe Tribute Card Preview -->
+<div class="lg:col-span-6">
+<div id="printable-tribute-card" class="rounded-2xl p-7 sm:p-9 text-center space-y-4">
+<div class="text-xs sm:text-sm font-extrabold" style="color: #0f5132;">
+مِنَصَّةُ / حُمَاةِ الْوَطَنِ • أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ
+</div>
+<div id="card-preview-recipient" class="text-xl sm:text-2xl font-black" style="color: #10261c;">
+جُنُودُنَا الْبَوَاسِلُ — حُمَاةُ الْوَطَنِ
+</div>
+<p id="card-preview-quote" class="font-amiri text-xl sm:text-2xl leading-relaxed max-w-xl mx-auto" style="color: #10261c;">
+«نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ؛ دُمْتُمْ دِرْعًا حَصِينًا لِثَرَى هَذَا الْوَطَنِ الْغَالِي.»
+</p>
+<img
+id="card-preview-artwork"
+alt="لوحة فنية مرفقة بالبطاقة"
+class="hidden mx-auto max-h-48 rounded-xl border"
+style="border-color: rgba(200, 162, 88, 0.7);"
+/>
+<div id="card-preview-sender" class="pt-3 text-xs sm:text-sm font-bold" style="color: #8f6b24; border-top: 1px solid rgba(200, 162, 88, 0.55);">
+أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Wall of Loyalty (localStorage) -->
+<section id="wall-section" aria-labelledby="wall-heading" class="border-y border-goldWarm/40 bg-ivory/95 py-14">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div>
+<span class="text-xs sm:text-sm font-extrabold text-greenSaudi">مشاركة حية</span>
+<h2 id="wall-heading" class="text-3xl sm:text-4xl font-black text-ink">
+جدار <span class="text-greenSaudi">الوفاء</span>
+</h2>
+<p class="text-sm text-ink/75 mt-1">
+تُحفظ المشاركات محليًا في متصفحك وتُحدّث عدد الأعلام السعودية المتحركة حول القلب النابض.
+</p>
+</div>
+
+<div id="wall-controls" class="flex flex-wrap items-center gap-2 no-print">
+<button type="button" data-filter="الكل" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold btn-green border border-goldSoft transition">
+الكل
+</button>
+<button type="button" data-filter="طالبة" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold surface-card text-ink hover:text-greenSaudi transition">
+طالبة
+</button>
+<button type="button" data-filter="منسوبة" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold surface-card text-ink hover:text-greenSaudi transition">
+منسوبة
+</button>
+<button type="button" data-filter="ولي أمر" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-bold surface-card text-ink hover:text-greenSaudi transition">
+ولي أمر
+</button>
+<button type="button" id="reset-wall-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-goldWarm/65 text-greenSaudi hover:bg-greenSaudi/10 transition">
+استعادة الافتراضي
+</button>
+<button type="button" id="clear-wall-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-50 border border-red-300 text-red-800 hover:bg-red-100 transition">
+مسح السجل
+</button>
+</div>
+</div>
+
+<div id="wall-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="patriotic-banner text-ivory border-t-4 border-goldWarm py-6 px-4 text-center text-xs sm:text-sm">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+<div class="font-bold">مِنَصَّةُ / حُمَاةِ الْوَطَنِ — نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ</div>
+<div>إعداد وكيلة الشؤون التعليمية والمدرسية: فاطمة القحطاني — إشراف مديرة المدرسة: حصة المطيري</div>
+</div>
+</footer>
+
+<script>
+/**
+* Procedural Saudi Flag CanvasTexture (#0f5132 green, white Shahada band & sword).
+*/
+function createSaudiFlagTexture() {
+const c = document.createElement('canvas');
+c.width = 512;
+c.height = 320;
+const ctx = c.getContext('2d');
+
+ctx.fillStyle = '#0f5132';
+ctx.fillRect(0, 0, c.width, c.height);
+
+ctx.strokeStyle = 'rgba(243, 223, 173, 0.45)';
+ctx.lineWidth = 8;
+ctx.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+ctx.fillStyle = '#ffffff';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.font = 'bold 48px "Amiri", "Cairo", serif';
+ctx.fillText('لَا إِلَهَ إِلَّا اللَّهُ', c.width / 2, 118);
+
+ctx.save();
+ctx.translate(c.width / 2, 212);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(-150, -7, 265, 14);
+
+ctx.beginPath();
+ctx.moveTo(115, -11);
+ctx.lineTo(162, 0);
+ctx.lineTo(115, 11);
+ctx.closePath();
+ctx.fill();
+
+ctx.fillRect(-174, -22, 26, 44);
+ctx.fillRect(-146, -16, 10, 32);
+ctx.restore();
+
+const tex = new THREE.CanvasTexture(c);
+tex.needsUpdate = true;
+return tex;
+}
+
+/**
+* Three.js 3D Stage: Pulsing Golden-Emerald Heart + Orbiting Waving Saudi Flags
+*/
+const HomelandStage3D = (() => {
+const canvas = document.getElementById('homeland-canvas');
+const fallback = document.getElementById('webgl-fallback');
+
+let scene, camera, renderer, controls, heartGroup, pulseRing, flagTexture;
+const flags = [];
+let pulseBoost = 0;
+let pulseCount = 1447;
+let targetPos = new THREE.Vector3(0, 2.1, 8.8);
+let targetLook = new THREE.Vector3(0, 0.35, 0);
+
+const PRESETS = {
+overview: {
+pos: [0, 2.1, 8.8],
+look: [0, 0.35, 0],
+title: 'نظرة عامة:',
+text: 'إطلالة شاملة على القلب النابض والأعلام السعودية المتحركة في ساحة الوطن الخضراء.'
+},
+heart: {
+pos: [0.35, 0.55, 4.4],
+look: [0, 0.45, 0],
+title: 'القلب النابض:',
+text: 'تركيز مباشر على القلب الذهبي الزمردي النابض بحب الوطن وحماته.'
+},
+flags: {
+pos: [5.4, 3.3, 6.4],
+look: [0, 0.4, 0],
+title: 'الأعلام السعودية:',
+text: 'متابعة حركة الأعلام السعودية المرفرفة حول القلب في مدار الوفاء.'
+}
+};
+
+function showFallback() {
+if (canvas) canvas.classList.add('hidden');
+if (fallback) {
+fallback.classList.remove('hidden');
+fallback.classList.add('flex');
+}
+}
+
+function init() {
+if (!window.THREE || !canvas) {
+showFallback();
+return;
+}
+
+try {
+renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+if (!renderer.getContext()) {
+showFallback();
+return;
+}
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+resize();
+
+scene = new THREE.Scene();
+camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
+camera.position.copy(targetPos);
+
+if (THREE.OrbitControls) {
+controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 3.2;
+controls.maxDistance = 15;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.45;
+}
+
+scene.add(new THREE.AmbientLight(0xe4f7ec, 0.95));
+const sunLight = new THREE.DirectionalLight(0xfff3d1, 1.35);
+sunLight.position.set(5, 8, 6);
+scene.add(sunLight);
+
+const emeraldLight = new THREE.PointLight(0x146c43, 1.8, 24);
+emeraldLight.position.set(-5, 2, -4);
+scene.add(emeraldLight);
+
+const base = new THREE.Mesh(
+new THREE.CylinderGeometry(3.7, 4.1, 0.35, 48),
+new THREE.MeshStandardMaterial({ color: 0x0b3b24, metalness: 0.35, roughness: 0.45 })
+);
+base.position.y = -1.75;
+scene.add(base);
+
+const baseRing = new THREE.Mesh(
+new THREE.TorusGeometry(3.75, 0.06, 16, 72),
+new THREE.MeshStandardMaterial({ color: 0xc8a258, metalness: 0.82, roughness: 0.22 })
+);
+baseRing.rotation.x = Math.PI / 2;
+baseRing.position.y = -1.56;
+scene.add(baseRing);
+
+heartGroup = new THREE.Group();
+heartGroup.position.y = 0.45;
+scene.add(heartGroup);
+
+const shape = new THREE.Shape();
+shape.moveTo(0, -0.85);
+shape.bezierCurveTo(1.05, -0.15, 1.4, 0.9, 0.65, 1.25);
+shape.bezierCurveTo(0.28, 1.42, 0.06, 1.12, 0, 0.85);
+shape.bezierCurveTo(-0.06, 1.12, -0.28, 1.42, -0.65, 1.25);
+shape.bezierCurveTo(-1.4, 0.9, -1.05, -0.15, 0, -0.85);
+
+const heartGeo = new THREE.ExtrudeGeometry(shape, {
+depth: 0.36,
+bevelEnabled: true,
+bevelSegments: 4,
+steps: 1,
+bevelSize: 0.09,
+bevelThickness: 0.09
+});
+heartGeo.center();
+
+const heartCore = new THREE.Mesh(
+heartGeo,
+new THREE.MeshStandardMaterial({
+color: 0xd4af5a,
+emissive: 0x0f5132,
+emissiveIntensity: 0.34,
+metalness: 0.68,
+roughness: 0.24
+})
+);
+heartGroup.add(heartCore);
+
+const emeraldFrame = new THREE.Mesh(
+new THREE.TorusGeometry(1.62, 0.05, 16, 72),
+new THREE.MeshStandardMaterial({ color: 0x146c43, metalness: 0.4, roughness: 0.35 })
+);
+emeraldFrame.rotation.x = Math.PI / 2.8;
+heartGroup.add(emeraldFrame);
+
+pulseRing = new THREE.Mesh(
+new THREE.RingGeometry(1.65, 1.82, 64),
+new THREE.MeshBasicMaterial({
+color: 0xf3dfad,
+side: THREE.DoubleSide,
+transparent: true,
+opacity: 0
+})
+);
+pulseRing.position.set(0, 0.45, 0.25);
+scene.add(pulseRing);
+
+flagTexture = createSaudiFlagTexture();
+syncFlags(6);
+
+window.addEventListener('resize', resize);
+animate();
+} catch {
+showFallback();
+}
+}
+
+function createWavingFlagMesh(index) {
+const group = new THREE.Group();
+
+const pole = new THREE.Mesh(
+new THREE.CylinderGeometry(0.032, 0.032, 2.1, 10),
+new THREE.MeshStandardMaterial({ color: 0xf3dfad, metalness: 0.85, roughness: 0.2 })
+);
+pole.position.y = 0.25;
+group.add(pole);
+
+const finial = new THREE.Mesh(
+new THREE.SphereGeometry(0.075, 12, 12),
+new THREE.MeshStandardMaterial({ color: 0xc8a258, metalness: 0.9, roughness: 0.2 })
+);
+finial.position.y = 1.32;
+group.add(finial);
+
+const width = 1.35;
+const height = 0.86;
+const geo = new THREE.PlaneGeometry(width, height, 18, 8);
+geo.translate(width / 2, 0, 0);
+
+const basePos = Float32Array.from(geo.attributes.position.array);
+geo.userData = { basePos };
+
+const mat = new THREE.MeshStandardMaterial({
+map: flagTexture,
+side: THREE.DoubleSide,
+roughness: 0.55,
+metalness: 0.08
+});
+
+const cloth = new THREE.Mesh(geo, mat);
+cloth.position.y = 0.82;
+group.add(cloth);
+
+group.userData = { cloth, phase: index * 1.15 };
+return group;
+}
+
+function syncFlags(totalMessages) {
+const badge = document.getElementById('flag-count-badge');
+const clamped = Math.min(Math.max(totalMessages, 3), 12);
+if (badge) badge.textContent = String(clamped);
+if (!scene || !flagTexture) return;
+
+flags.forEach(g => scene.remove(g));
+flags.length = 0;
+
+for (let i = 0; i < clamped; i++) {
+const flag = createWavingFlagMesh(i);
+const angle = (i / clamped) * Math.PI * 2;
+const radius = 3.45;
+flag.userData.angle = angle;
+flag.userData.radius = radius;
+flag.position.set(Math.cos(angle) * radius, -0.5, Math.sin(angle) * radius);
+flag.rotation.y = -angle + Math.PI / 2;
+scene.add(flag);
+flags.push(flag);
+}
+}
+
+function resize() {
+if (!renderer || !camera || !canvas) return;
+const w = canvas.clientWidth || 300;
+const h = canvas.clientHeight || 300;
+camera.aspect = w / h;
+camera.updateProjectionMatrix();
+renderer.setSize(w, h, false);
+}
+
+function applyPreset(key) {
+const preset = PRESETS[key];
+if (!preset) return;
+targetPos.set(preset.pos[0], preset.pos[1], preset.pos[2]);
+targetLook.set(preset.look[0], preset.look[1], preset.look[2]);
+const note = document.getElementById('preset-note');
+if (note) note.innerHTML = `<strong class="text-goldSoft">${preset.title}</strong> ${preset.text}`;
+triggerPulse();
+}
+
+function resetCamera() {
+applyPreset('overview');
+if (controls) controls.reset();
+}
+
+function triggerPulse() {
+pulseBoost = 1.0;
+pulseCount += 1;
+const el = document.getElementById('pulse-counter');
+if (el) el.textContent = pulseCount.toLocaleString('ar-SA');
+}
+
+function animate() {
+requestAnimationFrame(animate);
+const t = performance.now() * 0.001;
+
+if (camera && controls) {
+camera.position.lerp(targetPos, 0.05);
+controls.target.lerp(targetLook, 0.06);
+controls.update();
+}
+
+if (heartGroup) {
+const beat = 1 + Math.pow(Math.max(0, Math.sin(t * 3.1)), 10) * 0.07 + pulseBoost * 0.09;
+heartGroup.scale.setScalar(beat);
+heartGroup.rotation.y = Math.sin(t * 0.65) * 0.35;
+}
+
+if (pulseRing) {
+if (pulseBoost > 0.01) {
+pulseRing.scale.setScalar(1 + (1 - pulseBoost) * 1.6);
+pulseRing.material.opacity = pulseBoost * 0.65;
+pulseBoost *= 0.94;
+} else {
+pulseRing.material.opacity = 0;
+}
+}
+
+flags.forEach(flag => {
+const { angle, radius, phase, cloth } = flag.userData;
+const a = angle + t * 0.16;
+flag.position.x = Math.cos(a) * radius;
+flag.position.z = Math.sin(a) * radius;
+flag.rotation.y = -a + Math.PI / 2;
+
+const posAttr = cloth.geometry.attributes.position;
+const basePos = cloth.geometry.userData.basePos;
+for (let i = 0; i < posAttr.count; i++) {
+const x = basePos[i * 3];
+const wave = Math.sin(t * 4.5 - x * 3.4 + phase) * 0.14 * (x / 1.35);
+posAttr.setZ(i, wave);
+}
+posAttr.needsUpdate = true;
+});
+
+renderer.render(scene, camera);
+}
+
+return { init, applyPreset, resetCamera, triggerPulse, syncFlags };
+})();
+
+/**
+* localStorage-backed Wall of Loyalty (role filters, reset, clear, media attachments)
+*/
+const LoyaltyWall = (() => {
+const STORAGE_KEY = 'homat_al_watan_studio_wall_v1';
+let currentFilter = 'الكل';
+
+const DEFAULTS = [
+{
+id: 1,
+kind: 'قريحتي تكتب',
+name: 'طالبات الصف الثالث متوسط',
+role: 'طالبة',
+message: 'نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ؛ نفخر بتضحيات جنودنا البواسل في كل ميدان.'
+},
+{
+id: 2,
+kind: 'سجلي أنشودتي',
+name: 'منسوبات أروقة متوسطة عاتكة بنت الوليد',
+role: 'منسوبة',
+message: 'مشاركة إنشادية: درع الحدود — نسأل الله أن يحفظ حماة الوطن ويسدد رميهم.'
+},
+{
+id: 3,
+kind: 'بريشة مرسمي',
+name: 'أسرة متوسطة عاتكة بنت الوليد',
+role: 'ولي أمر',
+message: 'كل دعاء صادق يرافق أبطالنا المرابطين؛ فأنتم درع الوطن وحصنه المنيع.'
+}
+];
+
+function escapeHtml(str) {
+const div = document.createElement('div');
+div.textContent = str;
+return div.innerHTML;
+}
+
+function load() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw === null) return DEFAULTS.slice();
+const parsed = JSON.parse(raw);
+return Array.isArray(parsed) ? parsed : DEFAULTS.slice();
+} catch {
+return DEFAULTS.slice();
+}
+}
+
+function save(list) {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+} catch {}
+}
+
+function addEntry(entry) {
+const items = load();
+items.unshift({
+id: Date.now(),
+kind: entry.kind || 'قريحتي تكتب',
+name: entry.name || 'مشارك من المنصة',
+role: entry.role || 'طالبة',
+message: entry.message || '',
+artwork: entry.artwork || '',
+chantMeta: entry.chantMeta || ''
+});
+save(items);
+setFilter('الكل');
+HomelandStage3D.triggerPulse();
+}
+
+function setFilter(role) {
+currentFilter = role;
+document.querySelectorAll('.filter-btn').forEach(btn => {
+const active = btn.dataset.filter === role;
+btn.className = active
+? 'filter-btn px-3.5 py-2 rounded-xl text-xs font-extrabold btn-green border border-goldSoft transition'
+: 'filter-btn px-3.5 py-2 rounded-xl text-xs font-bold surface-card text-ink hover:text-greenSaudi transition';
+});
+render();
+}
+
+function render() {
+const listEl = document.getElementById('wall-list');
+if (!listEl) return;
+
+const items = load();
+HomelandStage3D.syncFlags(items.length + 3);
+
+const visible = currentFilter === 'الكل'
+? items
+: items.filter(item => item.role === currentFilter);
+
+if (!visible.length) {
+listEl.innerHTML = '<div class="col-span-full surface-card rounded-2xl p-8 text-center text-sm text-ink/75">لا توجد مشاركات في هذا التصنيف حاليًا. يمكنك إضافة مشاركة جديدة أو استعادة الافتراضي.</div>';
+return;
+}
+
+listEl.innerHTML = visible.map(item => `
+<article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-3 border-r-4 border-r-greenSaudi">
+<div class="space-y-2.5">
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold btn-green border border-goldSoft/70">
+${escapeHtml(item.role)}
+</span>
+<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-ivory border border-goldWarm/50 text-greenSaudi">
+${escapeHtml(item.kind || 'قريحتي تكتب')}
+</span>
+</div>
+<p class="text-sm sm:text-base text-ink leading-relaxed">${escapeHtml(item.message)}</p>
+${item.chantMeta ? `<div class="text-xs font-bold text-goldWarm">${escapeHtml(item.chantMeta)}</div>` : ''}
+${item.artwork ? `<img src="${item.artwork}" alt="لوحة فنية في جدار الوفاء" class="w-full h-36 object-contain rounded-xl bg-ivory border border-goldWarm/40" />` : ''}
+</div>
+<div class="pt-3 border-t border-goldWarm/30 text-xs font-extrabold text-greenSaudi">
+${escapeHtml(item.name)}
+</div>
+</article>
+`).join('');
+}
+
+function init(notify) {
+render();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+});
+
+const resetBtn = document.getElementById('reset-wall-btn');
+if (resetBtn) {
+resetBtn.addEventListener('click', () => {
+save(DEFAULTS.slice());
+setFilter('الكل');
+notify('تمت استعادة المشاركات الافتراضية لجدار الوفاء.');
+});
+}
+
+const clearBtn = document.getElementById('clear-wall-btn');
+if (clearBtn) {
+clearBtn.addEventListener('click', () => {
+save([]);
+render();
+notify('تم مسح سجل جدار الوفاء المحلي.');
+});
+}
+}
+
+return { init, addEntry };
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+HomelandStage3D.init();
+
+const feedbackEl = document.getElementById('studio-feedback');
+function notify(msg) {
+if (!feedbackEl) return;
+feedbackEl.textContent = msg;
+feedbackEl.classList.remove('hidden');
+setTimeout(() => feedbackEl.classList.add('hidden'), 3600);
+}
+
+LoyaltyWall.init(notify);
+
+// Camera presets
+document.querySelectorAll('.preset-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.preset-btn').forEach(b => {
+b.className = 'preset-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/12 text-white border border-white/25 hover:border-goldSoft transition';
+});
+btn.className = 'preset-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-goldWarm text-greenDark border border-goldSoft transition';
+HomelandStage3D.applyPreset(btn.dataset.preset);
+});
+});
+
+const resetCam = document.getElementById('reset-camera-btn');
+if (resetCam) resetCam.addEventListener('click', () => HomelandStage3D.resetCamera());
+
+const pulseBtn = document.getElementById('pulse-trigger-btn');
+if (pulseBtn) pulseBtn.addEventListener('click', () => HomelandStage3D.triggerPulse());
+
+// Studio Tabs
+document.querySelectorAll('.studio-tab').forEach(tab => {
+tab.addEventListener('click', () => {
+const target = tab.dataset.studioTab;
+document.querySelectorAll('.studio-tab').forEach(t => {
+const active = t === tab;
+t.setAttribute('aria-selected', String(active));
+t.className = active
+? 'studio-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-green border border-goldSoft transition'
+: 'studio-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold surface-card text-ink hover:text-greenSaudi transition';
+});
+document.querySelectorAll('.studio-panel').forEach(panel => {
+panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+});
+});
+});
+
+const authorInput = document.getElementById('studio-author');
+const roleSelect = document.getElementById('studio-role');
+const recipientInput = document.getElementById('card-recipient');
+const quoteInput = document.getElementById('card-quote');
+const senderInput = document.getElementById('card-sender');
+const previewRecipient = document.getElementById('card-preview-recipient');
+const previewQuote = document.getElementById('card-preview-quote');
+const previewSender = document.getElementById('card-preview-sender');
+const previewArtwork = document.getElementById('card-preview-artwork');
+
+function getAuthorName() {
+return (authorInput && authorInput.value.trim()) || 'مشارك من أروقة متوسطة عاتكة بنت الوليد';
+}
+
+function syncCard() {
+if (previewRecipient && recipientInput) {
+previewRecipient.textContent = recipientInput.value.trim() || 'جُنُودُنَا الْبَوَاسِلُ — حُمَاةُ الْوَطَنِ';
+}
+if (previewQuote && quoteInput) {
+const val = quoteInput.value.trim() || 'نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ';
+previewQuote.textContent = `«${val}»`;
+}
+if (previewSender && senderInput) {
+const baseSender = senderInput.value.trim() || 'أَرْوِقَةُ مُتَوَسِّطَةِ / عَاتِكَةَ بِنْتِ الْوَلِيدِ';
+const customAuthor = authorInput && authorInput.value.trim();
+previewSender.textContent = customAuthor ? `${baseSender} • ${customAuthor}` : baseSender;
+}
+}
+
+[authorInput, roleSelect, recipientInput, quoteInput, senderInput].forEach(el => {
+if (el) el.addEventListener('input', syncCard);
+});
+
+const publishWritingBtn = document.getElementById('publish-writing-btn');
+if (publishWritingBtn) {
+publishWritingBtn.addEventListener('click', () => {
+const text = (quoteInput && quoteInput.value.trim()) || '';
+if (!text) {
+notify('يرجى كتابة نص الوفاء أولًا.');
+return;
+}
+LoyaltyWall.addEntry({
+kind: 'قريحتي تكتب',
+name: getAuthorName(),
+role: roleSelect ? roleSelect.value : 'طالبة',
+message: text
+});
+notify('تم نشر كتابتك في جدار الوفاء وتحديث الأعلام السعودية.');
+});
+}
+
+const printBtn = document.getElementById('print-card-btn');
+if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+// 2. سجلي أنشودتي (MediaRecorder with graceful fallback)
+const recordBtn = document.getElementById('record-chant-btn');
+const stopBtn = document.getElementById('stop-chant-btn');
+const chantPlayer = document.getElementById('chant-player');
+const chantStatus = document.getElementById('chant-status');
+const downloadLink = document.getElementById('download-chant-link');
+const chantTitleInput = document.getElementById('chant-title');
+const attachChantBtn = document.getElementById('attach-chant-btn');
+
+let mediaRecorder = null;
+let audioChunks = [];
+let recordedDurationSec = 0;
+let recordTimer = null;
+let hasRecording = false;
+
+if (recordBtn && stopBtn) {
+recordBtn.addEventListener('click', async () => {
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+chantStatus.textContent = 'الميكروفون أو مسجل الصوت غير متاح في هذا المتصفح؛ يمكنك إرفاق عنوان الأنشودة نصيًا.';
+return;
+}
+
+try {
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+audioChunks = [];
+recordedDurationSec = 0;
+mediaRecorder = new MediaRecorder(stream);
+
+mediaRecorder.ondataavailable = e => {
+if (e.data && e.data.size > 0) audioChunks.push(e.data);
+};
+
+mediaRecorder.onstop = () => {
+clearInterval(recordTimer);
+stream.getTracks().forEach(t => t.stop());
+const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+const url = URL.createObjectURL(blob);
+chantPlayer.src = url;
+chantPlayer.classList.remove('hidden');
+downloadLink.href = url;
+downloadLink.classList.remove('hidden');
+hasRecording = true;
+recordBtn.disabled = false;
+stopBtn.disabled = true;
+chantStatus.textContent = `تم حفظ التسجيل في الجلسة الحالية (${recordedDurationSec} ث).`;
+};
+
+mediaRecorder.start();
+recordBtn.disabled = true;
+stopBtn.disabled = false;
+chantStatus.textContent = 'جارٍ تسجيل الأنشودة…';
+recordTimer = setInterval(() => {
+recordedDurationSec += 1;
+chantStatus.textContent = `جارٍ تسجيل الأنشودة (${recordedDurationSec} ث)…`;
+}, 1000);
+} catch {
+chantStatus.textContent = 'تعذر الوصول إلى الميكروفون؛ يمكنك إرفاق عنوان الأنشودة إلى جدار الوفاء.';
+}
+});
+
+stopBtn.addEventListener('click', () => {
+if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+mediaRecorder.stop();
+}
+});
+}
+
+if (attachChantBtn) {
+attachChantBtn.addEventListener('click', () => {
+const title = (chantTitleInput && chantTitleInput.value.trim()) || 'أنشودة وطنية';
+const meta = hasRecording
+? `تسجيل صوتي في الجلسة الحالية (${recordedDurationSec} ث)`
+: 'مشاركة إنشادية نصية (بدون تسجيل صوتي)';
+LoyaltyWall.addEntry({
+kind: 'سجلي أنشودتي',
+name: getAuthorName(),
+role: roleSelect ? roleSelect.value : 'طالبة',
+message: `أنشودة: ${title} — نُورُ الثُّغُورِ … فَخْرُ الصُّدُورِ.`,
+chantMeta: meta
+});
+notify('تم إرفاق مشاركة الأنشودة إلى جدار الوفاء.');
+});
+}
+
+// 3. بريشة مرسمي (HTML5 Canvas Drawing Pad)
+const artCanvas = document.getElementById('art-canvas');
+const brushSizeInput = document.getElementById('brush-size');
+const eraserBtn = document.getElementById('eraser-btn');
+const clearArtBtn = document.getElementById('clear-art-btn');
+const attachArtCardBtn = document.getElementById('attach-art-card-btn');
+const attachArtWallBtn = document.getElementById('attach-art-wall-btn');
+const exportArtBtn = document.getElementById('export-art-btn');
+
+let artCtx = null;
+let currentColor = '#0f5132';
+let isEraser = false;
+let drawing = false;
+let lastPt = null;
+
+function initArtCanvas() {
+if (!artCanvas) return;
+artCtx = artCanvas.getContext('2d');
+const rect = artCanvas.getBoundingClientRect();
+const w = Math.max(300, Math.round(rect.width || 500));
+const h = Math.max(200, Math.round(rect.height || 240));
+
+const prev = document.createElement('canvas');
+prev.width = artCanvas.width;
+prev.height = artCanvas.height;
+if (artCanvas.width && artCanvas.height) {
+prev.getContext('2d').drawImage(artCanvas, 0, 0);
+}
+
+artCanvas.width = w;
+artCanvas.height = h;
+artCtx.fillStyle = '#f8f7f2';
+artCtx.fillRect(0, 0, w, h);
+if (prev.width && prev.height) {
+artCtx.drawImage(prev, 0, 0, w, h);
+}
+artCtx.lineCap = 'round';
+artCtx.lineJoin = 'round';
+}
+
+function getCanvasPoint(e) {
+const rect = artCanvas.getBoundingClientRect();
+const src = e.touches && e.touches[0] ? e.touches[0] : e;
+return {
+x: ((src.clientX - rect.left) / Math.max(1, rect.width)) * artCanvas.width,
+y: ((src.clientY - rect.top) / Math.max(1, rect.height)) * artCanvas.height
+};
+}
+
+if (artCanvas) {
+initArtCanvas();
+window.addEventListener('resize', initArtCanvas);
+
+const startDraw = e => {
+e.preventDefault();
+drawing = true;
+lastPt = getCanvasPoint(e);
+};
+
+const moveDraw = e => {
+if (!drawing || !artCtx) return;
+e.preventDefault();
+const pt = getCanvasPoint(e);
+artCtx.strokeStyle = isEraser ? '#f8f7f2' : currentColor;
+artCtx.lineWidth = Number(brushSizeInput ? brushSizeInput.value : 6);
+artCtx.beginPath();
+artCtx.moveTo(lastPt.x, lastPt.y);
+artCtx.lineTo(pt.x, pt.y);
+artCtx.stroke();
+lastPt = pt;
+};
+
+const endDraw = () => {
+drawing = false;
+lastPt = null;
+};
+
+artCanvas.addEventListener('mousedown', startDraw);
+artCanvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+artCanvas.addEventListener('touchstart', startDraw, { passive: false });
+artCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+window.addEventListener('touchend', endDraw);
+}
+
+document.querySelectorAll('.swatch-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+isEraser = false;
+currentColor = btn.dataset.color;
+document.querySelectorAll('.swatch-btn').forEach(s => s.classList.remove('ring-2', 'ring-goldWarm'));
+btn.classList.add('ring-2', 'ring-goldWarm');
+if (eraserBtn) eraserBtn.classList.remove('bg-greenSaudi', 'text-white');
+});
+});
+
+if (eraserBtn) {
+eraserBtn.addEventListener('click', () => {
+isEraser = !isEraser;
+eraserBtn.classList.toggle('bg-greenSaudi', isEraser);
+eraserBtn.classList.toggle('text-white', isEraser);
+});
+}
+
+if (clearArtBtn && artCanvas && artCtx) {
+clearArtBtn.addEventListener('click', () => {
+artCtx.fillStyle = '#f8f7f2';
+artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
+if (previewArtwork) {
+previewArtwork.src = '';
+previewArtwork.classList.add('hidden');
+}
+notify('تم مسح لوحة الرسم.');
+});
+}
+
+if (attachArtCardBtn && artCanvas && previewArtwork) {
+attachArtCardBtn.addEventListener('click', () => {
+const dataUrl = artCanvas.toDataURL('image/png');
+previewArtwork.src = dataUrl;
+previewArtwork.classList.remove('hidden');
+notify('تم إرفاق اللوحة الفنية ببطاقة الوفاء.');
+});
+}
+
+if (attachArtWallBtn && artCanvas) {
+attachArtWallBtn.addEventListener('click', () => {
+const dataUrl = artCanvas.toDataURL('image/png');
+LoyaltyWall.addEntry({
+kind: 'بريشة مرسمي',
+name: getAuthorName(),
+role: roleSelect ? roleSelect.value : 'طالبة',
+message: 'لوحة وطنية مهداة إلى حماة الوطن.',
+artwork: dataUrl
+});
+notify('تم نشر اللوحة الفنية في جدار الوفاء.');
+});
+}
+
+if (exportArtBtn && artCanvas) {
+exportArtBtn.addEventListener('click', () => {
+const link = document.createElement('a');
+link.download = 'risht-marsami-homat-al-watan.png';
+link.href = artCanvas.toDataURL('image/png');
+link.click();
+notify('تم تصدير اللوحة بصيغة PNG.');
+});
+}
+});
+</script>
+</body>
+</html>
